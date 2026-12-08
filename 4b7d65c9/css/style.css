@@ -50,13 +50,19 @@ a { color: var(--teal); }
   letter-spacing: 0.04em; color: var(--navy); line-height: 1.1;
 }
 .brand-sub { font-family: var(--serif); font-size: 16.5px; color: var(--navy); margin-top: 2px; }
-.header-cta { font-family: var(--serif); font-weight: 700; font-size: 19px; color: var(--navy); white-space: nowrap; }
+.header-cta {
+  font-family: var(--sans); font-weight: 700; font-size: 16px;
+  color: #ffffff; background: var(--teal);
+  padding: 11px 20px; border-radius: 999px;
+  text-decoration: none; white-space: nowrap;
+}
+.header-cta:hover { background: #0A5A51; }
 
 /* ---------- Hero ---------- */
 .hero { padding: 46px 0 58px; }
 .hero-grid {
   display: grid; grid-template-columns: 1.04fr 0.96fr;
-  gap: 52px; align-items: start;
+  gap: 0 52px; align-items: start;
 }
 .eyebrow {
   margin: 6px 0 14px; font-size: 13px; font-weight: 600;
@@ -157,4 +163,29 @@ a { color: var(--teal); }
   .footer-inner { flex-direction: column; gap: 12px; }
   .brand-name { font-size: 22px; }
   .header-cta { font-size: 16px; }
+}
+
+/* ============================================================
+   Client edits (Dec 8, 2026) — mobile form placement.
+   The photo figure is now a direct child of .hero-grid, after
+   the form card in the DOM. On desktop it sits in the left
+   column below the copy while the form card spans both rows
+   on the right (same look as before). On mobile the grid
+   stacks to one column, so the DOM order puts the form card
+   ABOVE the photo, right under the headline block, instead
+   of a screen and a half down. The header "Free case review"
+   is now a button that jumps to #form.
+   ============================================================ */
+@media (min-width: 901px) {
+  .hero-photo { grid-column: 1; grid-row: 2; }
+  .form-card { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (max-width: 900px) {
+  /* Tighten the space above the form so it sits as high as possible. */
+  .check-list { margin-bottom: 0; }
+  /* Keep the header on one row with the new button: smaller logo cap,
+     compact button, narrower gap. */
+  .header-inner { gap: 14px; }
+  .brand-name img { max-width: 175px; height: auto; }
+  .header-cta { font-size: 15px; padding: 9px 15px; }
 }
